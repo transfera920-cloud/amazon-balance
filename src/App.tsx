@@ -16,6 +16,7 @@ import { TerrainTransitionMatrix } from './components/TerrainTransitionMatrix';
 import { InteractiveBiomechanicalDemonstrator } from './components/InteractiveBiomechanicalDemonstrator';
 import { PracticeChecklist } from './components/PracticeChecklist';
 import { Footer } from './components/Footer';
+import {SummaryField,FaqAuthor} from './components/UpgradeSections';
 import { Breadcrumb } from './components/Breadcrumb';
 import { NavSection } from './types';
 
@@ -99,20 +100,7 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="mt-5 pt-4 border-t border-stone-800 flex flex-wrap gap-1.5 text-xs text-stone-400">
-                    <span className="font-mono text-stone-500 mr-1">教案涵蓋關鍵字：</span>
-                    {[
-                      '登山鞋止滑', '鞋底摩擦力', '重心控制', '踩點', '平衡', '下坡技巧', '下坡慣性',
-                      '步幅', '步頻', '視線與預判', '登山杖', '登山杖支點', '雙手平衡', '繩索',
-                      '樹枝', '箭竹', '濕滑岩面', '溯溪', '涉水', '溯溪鞋', '溪床地形'
-                    ].map((tag) => (
-                      <span key={tag} className="bg-stone-800 px-2 py-0.5 rounded text-stone-300">
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </header>
+                  </div></header><SummaryField />
 
               {/* 1. SECTION: 鞋底止滑不是全部 */}
               <section id="section-friction" className="py-10 border-b border-stone-200">
@@ -645,7 +633,7 @@ export default function App() {
         </div>
       </div>
 
-      <Footer />
+      <FaqAuthor /><Footer />
     </div>
   );
 }
