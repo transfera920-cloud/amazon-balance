@@ -33,5 +33,15 @@ const marker = '<div id="root"></div>';
 if (!template.includes(marker)) {
   throw new Error(`prerender: dist/index.html 中找不到 ${marker}`);
 }
-fs.writeFileSync(distIndex, template.replace(marker, () => `<div id="root">${appHtml}</div>`));
+const faqs = JSON.parse(fs.readFileSync(path.join(root,'src/data/faqs.json'),'utf8'));
+const faqSchema = {'@context':'https://schema.org','@type':'FAQPage',mainEntity:faqs.map(f=>({'@type':'Question',name:f.q,acceptedAnswer:{'@type':'Answer',text:f.a}}))};
+let html = template.replace(marker, () => `<div id="root">${appHtml}</div>`);
+html = html.replace('</head>', () => `<script type="application/ld+json">${JSON.stringify(faqSchema)}</script></head>`);
+const required=['登山行走技術','登山走路技巧','登山步伐','上坡怎麼走','下坡怎麼走','登山杖怎麼用','腳跟先著地、膝蓋微彎、重心在腳上方'];
+for(const k of required){ if(!html.includes(k)) throw new Error('prerender 防呆: 缺關鍵句 '+k); }
+if(faqs.length!==11) throw new Error('prerender 防呆: FAQ 不是 11 題');
+for(const f of faqs){ const n=html.split(f.q).length-1; if(n<2) throw new Error('prerender 防呆: FAQ 未同時出現在可見與 schema '+f.q); }
+if((html.match(/"@type":"FAQPage"/g)||[]).length!==1) throw new Error('prerender 防呆: FAQPage 不是恰好 1 處');
+if((html.match(/常見問題/g)||[]).length!==1) throw new Error('prerender 防呆: 常見問題標題重複');
+fs.writeFileSync(distIndex, html);
 console.log(`prerender: 已注入 ${(appHtml.length / 1024).toFixed(1)} KB HTML 到 dist/index.html`);

@@ -65,7 +65,7 @@ export default function App() {
 
                 {/* Subtitle */}
                 <p className="text-lg sm:text-xl text-emerald-900/90 font-medium leading-relaxed mb-6">
-                  鞋底提供摩擦，真正控制身體的是重心、踩點與平衡。
+                  登山走路技巧與登山步伐：上坡怎麼走看配速，下坡怎麼走控重心，登山杖怎麼用是輔助不是依賴。
                 </p>
 
                 {/* Core Framework Principle Card */}
